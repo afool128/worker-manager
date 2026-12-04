@@ -82,7 +82,7 @@ main{max-width:1180px;margin:auto;padding:22px 18px 60px}.home-title{margin:10px
 
 <script>
 const KEY='worker_hisaab_bw_v1',OLD='wm_hisaab_v1',months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const now=new Date();let month=now.getMonth(),year=now.getFullYear(),db,profileId=null,profileView='hisaab';
+const now=new Date();let month=now.getMonth(),year=now.getFullYear(),db,profileId=null,profileView='money';
 
 const $=id=>document.getElementById(id);
 const uid=()=>Date.now()+Math.floor(Math.random()*999);
@@ -178,10 +178,8 @@ function saveWorker(id){
  const name=$('wName').value.trim(),rate=Number($('wRate').value||0),salary=Number($('wSalary')?.value||0),basis=$('wBasis')?.value||'work',join=$('wJoin').value||today();
  if(!name)return alert('Enter worker name.');
  if(id){
-   const w=db.workers.find(x=>x.id===id),oldJoin=w.joinDate||w.createdAt||today();
+   const w=db.workers.find(x=>x.id===id);
    w.name=name;w.dailyRate=rate;w.monthlySalary=salary;w.payBasis=basis;w.joinDate=join;
-   const c=currentCycle(w);
-   if(c&&c.start===oldJoin&&join!==oldJoin)c.start=join;
  }else{
    const wid=uid();db.workers.push({id:wid,name,dailyRate:rate,monthlySalary:salary,payBasis:basis,active:true,createdAt:join,joinDate:join});/* Hisaab cycles are no longer used. */
  }
