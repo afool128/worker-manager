@@ -202,7 +202,6 @@ function savePayment(){
 }
 function deletePayment(id){if(!confirm('Delete this payment?'))return;db.payments=db.payments.filter(p=>p.id!==id);persist()}
 
-function cycleStatsUntil(w,c,end){const s=new Date(c.start+'T00:00:00'),e=new Date(end+'T00:00:00');let worked=0;for(let x=new Date(s);x<=e;x.setDate(x.getDate()+1)){const v=att(w.id,iso(x.getFullYear(),x.getMonth(),x.getDate()));if(v==='P')worked++;else if(v==='H')worked+=.5}const given=db.payments.filter(p=>p.workerId===w.id&&((p.cycleId&&p.cycleId===c.id)||(!p.cycleId&&p.date>=c.start&&p.date<=end))).reduce((a,p)=>a+p.amount,0);return{worked,earned:earnedBetween(w,c.start,end),given,balance:Number(c.opening||0)+earnedBetween(w,c.start,end)-given}}
 function openSave(){show('save')}
 function downloadBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='worker-hisaab-backup-'+today()+'.json';a.click()}
 function restoreBackup(){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=e=>{const f=e.target.files[0],r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.workers||!x.attendance||!x.payments)throw 0;db=x;persist();alert('Backup restored.')}catch(err){alert('Invalid backup file.')}};r.readAsText(f)};i.click()}
